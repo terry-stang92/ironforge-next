@@ -4,6 +4,7 @@ interface Product {
   price: number
   category: string
   description?: string
+  image?: string
   stock?: number
 }
 
@@ -16,8 +17,18 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div className="bg-zinc-900 rounded-xl border border-zinc-800 hover:border-yellow-400 transition-all duration-300 overflow-hidden group">
-      <div className="relative h-44 bg-zinc-800 flex items-center justify-center">
-        <span className="text-zinc-600 text-sm">No Image</span>
+      <div className="relative h-44 bg-zinc-800">
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center">
+            <span className="text-zinc-600 text-sm">No Image</span>
+          </div>
+        )}
 
         <span className="absolute top-3 left-3 bg-yellow-400 text-black text-xs font-black px-2 py-1 rounded-full uppercase">
           {product.category}
